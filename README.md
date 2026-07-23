@@ -8,6 +8,10 @@ Interactive prototype for the GreenGrowth CPAs AI Engineer case study (all 10 ch
 
 **https://greengrowth-case-study.vercel.app**
 
+## Repository
+
+**https://github.com/saieswargude/greengrowth-case-study**
+
 ## Run locally
 
 ```bash
