@@ -1,0 +1,216 @@
+import type { ClientTask, CollabThread } from '../types'
+
+export const threads: CollabThread[] = [
+  {
+    id: 'thr-1099b',
+    returnId: 'ret-chen-2025',
+    title: '1099-B basis — wash sales?',
+    linkedType: 'document',
+    linkedId: 'doc-1099b-chen',
+    linkedLabel: '1099-B — Fidelity.pdf',
+    linkedFieldId: 'f-st-gain',
+    status: 'waiting-client',
+    nextOwner: 'client',
+    messages: [
+      {
+        id: 'm1',
+        author: 'Sai Gude',
+        authorRole: 'preparer',
+        visibility: 'client',
+        body: 'Maya — two lots on your Fidelity 1099-B don’t show wash-sale flags. Did you repurchase any of these within 30 days?',
+        at: '2026-07-21T10:12:00',
+      },
+      {
+        id: 'm2',
+        author: 'Sai Gude',
+        authorRole: 'preparer',
+        visibility: 'internal',
+        body: 'Internal: AI confidence on ST gain is 71%. Don’t accept Schedule D until client confirms.',
+        at: '2026-07-21T10:14:00',
+      },
+      {
+        id: 'm3',
+        author: 'Maya Chen',
+        authorRole: 'client',
+        visibility: 'client',
+        body: 'I don’t think so, but I can check the Fidelity lot detail tonight and upload it.',
+        at: '2026-07-22T18:40:00',
+      },
+    ],
+  },
+  {
+    id: 'thr-w2',
+    returnId: 'ret-chen-2025',
+    title: 'Confirm only one employer',
+    linkedType: 'issue',
+    linkedId: 'issue-employer',
+    linkedLabel: 'Issue · Employer count',
+    linkedFieldId: 'f-wages',
+    status: 'resolved',
+    nextOwner: 'firm',
+    messages: [
+      {
+        id: 'm4',
+        author: 'Sai Gude',
+        authorRole: 'preparer',
+        visibility: 'client',
+        body: 'Quick check — was Apex Systems your only W-2 employer in 2025?',
+        at: '2026-07-18T09:00:00',
+      },
+      {
+        id: 'm5',
+        author: 'Maya Chen',
+        authorRole: 'client',
+        visibility: 'client',
+        body: 'Yes, only Apex.',
+        at: '2026-07-18T12:22:00',
+      },
+    ],
+  },
+  {
+    id: 'thr-qbi',
+    returnId: 'ret-hale-2025',
+    title: 'QBI wage limitation',
+    linkedType: 'questionnaire',
+    linkedId: 'q-taxable-income',
+    linkedLabel: 'Questionnaire · Taxable income estimate',
+    linkedFieldId: 'f-qbi',
+    status: 'waiting-firm',
+    nextOwner: 'firm',
+    messages: [
+      {
+        id: 'm6a',
+        author: 'Alex Rivera',
+        authorRole: 'reviewer',
+        visibility: 'client',
+        body: 'Jordan — we’re finishing the QBI check on your K-1. No action needed from you unless we follow up.',
+        at: '2026-07-22T14:50:00',
+      },
+      {
+        id: 'm6',
+        author: 'Alex Rivera',
+        authorRole: 'reviewer',
+        visibility: 'internal',
+        body: 'Need taxable income context before signing off Form 8995. Preparer to estimate from worksheet.',
+        at: '2026-07-22T15:10:00',
+      },
+    ],
+  },
+  {
+    id: 'thr-1098',
+    returnId: 'ret-nguyen',
+    title: 'Missing Form 1098',
+    linkedType: 'document',
+    linkedId: 'doc-placeholder-1098',
+    linkedLabel: 'Form 1098 — requested',
+    linkedFieldId: 'f-mortgage',
+    status: 'waiting-client',
+    nextOwner: 'client',
+    messages: [
+      {
+        id: 'm7',
+        author: 'Alex Rivera',
+        authorRole: 'reviewer',
+        visibility: 'client',
+        body: 'Priya — we still need your 2025 Form 1098 (mortgage interest) before we can finish Schedule A.',
+        at: '2026-07-20T11:00:00',
+      },
+      {
+        id: 'm8',
+        author: 'Alex Rivera',
+        authorRole: 'reviewer',
+        visibility: 'internal',
+        body: 'Internal: do not estimate interest. Keep Schedule A blocked until upload.',
+        at: '2026-07-20T11:02:00',
+      },
+    ],
+  },
+  {
+    id: 'thr-ortiz-w2',
+    returnId: 'ret-ortiz-personal',
+    title: 'W-2 upload needed',
+    linkedType: 'document',
+    linkedId: 'doc-ortiz-w2',
+    linkedLabel: 'W-2 — requested',
+    linkedFieldId: 'f-ortiz-wages',
+    status: 'waiting-client',
+    nextOwner: 'client',
+    messages: [
+      {
+        id: 'm9',
+        author: 'Intake bot',
+        authorRole: 'preparer',
+        visibility: 'client',
+        body: 'Sam — upload your 2025 W-2 to continue your personal return. You can switch back to firm work anytime.',
+        at: '2026-07-21T09:00:00',
+      },
+    ],
+  },
+  {
+    id: 'thr-weiss-amt',
+    returnId: 'ret-weiss',
+    title: 'Tax-exempt interest · AMT check',
+    linkedType: 'issue',
+    linkedId: 'issue-weiss-amt',
+    linkedLabel: 'Issue · Form 6251 scope',
+    linkedFieldId: 'f-weiss-exempt',
+    status: 'waiting-firm',
+    nextOwner: 'firm',
+    messages: [
+      {
+        id: 'm10',
+        author: 'Alex Rivera',
+        authorRole: 'reviewer',
+        visibility: 'internal',
+        body: 'Box 8 tax-exempt interest is flagged. Confirm whether Form 6251 applies before accepting.',
+        at: '2026-07-22T16:00:00',
+      },
+      {
+        id: 'm11',
+        author: 'Alex Rivera',
+        authorRole: 'reviewer',
+        visibility: 'client',
+        body: 'Elena — quick note: we’re reviewing tax-exempt interest on your 1099-INT. No documents needed unless we ask.',
+        at: '2026-07-22T16:05:00',
+      },
+    ],
+  },
+]
+
+export const clientTasksMaya: ClientTask[] = [
+  {
+    id: 'ct1',
+    title: 'Upload Fidelity lot detail',
+    detail: 'Needed to confirm wash sales on your 1099-B.',
+    status: 'todo',
+    urgency: 'high',
+    linkedType: 'message',
+    linkedPath: '/returns/ret-chen-2025/messages?thread=thr-1099b',
+  },
+  {
+    id: 'ct2',
+    title: 'Confirm only one employer',
+    detail: 'Reply in messages so we can close the W-2 employer check.',
+    status: 'doing',
+    urgency: 'medium',
+    linkedType: 'message',
+    linkedPath: '/returns/ret-chen-2025/messages?thread=thr-w2',
+  },
+  {
+    id: 'ct3',
+    title: 'Review uploaded W-2',
+    detail: 'Confirm the employer and wages look right in your status timeline.',
+    status: 'done',
+    urgency: 'low',
+    linkedType: 'task',
+    linkedPath: '/status',
+  },
+]
+
+export function threadsForReturn(returnId: string): CollabThread[] {
+  return threads.filter((t) => t.returnId === returnId)
+}
+
+export function getThread(id: string): CollabThread | undefined {
+  return threads.find((t) => t.id === id)
+}
